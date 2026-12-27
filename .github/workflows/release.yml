@@ -65,12 +65,22 @@ jobs:
           OPENCODE_CHANNEL: latest
         run: bun run script/build.ts --skip-web-ui --outdir=dist
 
-      - name: Smoke test
+      - name: Smoke test (native targets)
+        if: (runner.os == 'Linux' && startsWith(matrix.target, 'linux-')) || (runner.os == 'Windows' && startsWith(matrix.target, 'windows-'))
         shell: bash
         run: |
           bin="packages/cli/dist/cli-${{ matrix.target }}/bin/megacode"
           if [ "${{ matrix.target }}" = "windows-x64" ]; then bin="$bin.exe"; fi
           "$bin" --version
+
+      - name: Verify cross-compiled binary
+        if: runner.os == 'Linux' && startsWith(matrix.target, 'darwin-')
+        shell: bash
+        run: |
+          bin="packages/cli/dist/cli-${{ matrix.target }}/bin/megacode"
+          test -s "$bin"
+          file "$bin"
+          file "$bin" | grep -q 'Mach-O'
 
       - name: Package archive (unix)
         if: runner.os != 'Windows'
