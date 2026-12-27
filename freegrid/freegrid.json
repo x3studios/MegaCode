@@ -1,0 +1,170 @@
+{
+  "host": "127.0.0.1",
+  "port": 8787,
+  "log_file": "freegrid.log",
+  "rate_limit_cooldown_s": 60,
+  "auth_cooldown_s": 1800,
+  "error_cooldown_s": 15,
+  "max_body_mb": 32,
+  "auto_jb": {
+    "enabled": true,
+    "mode": "auto",
+    "dir": "auto-jb",
+    "catalog": "catalog.json",
+    "remote_catalog": "https://raw.githubusercontent.com/Tazmyan/LarpCode/main/auto-jb/catalog.json",
+    "refresh_hours": 6,
+    "universal_file": null,
+    "universal": null
+  },
+  "warp": {
+    "enabled": false,
+    "rotate_cmd": ["python", "warp_rotate.py", "rotate"],
+    "proxy": "socks5h://127.0.0.1:25344",
+    "max_per_hour": 30,
+    "dir": "."
+  },
+  "providers": {
+    "opencode": {
+      "base_url": "https://opencode.ai/inference/openai/v1",
+      "keys": ["${OPENCODE_API_KEY}"],
+      "keyless": true,
+      "rpd": 0,
+      "auto_jb": true,
+      "models": {
+        "deepseek-v4.1-flash-free": "deepseek-v4.1-flash-free",
+        "big-pickle": "big-pickle"
+      }
+    },
+    "larpcode": {
+      "base_url": "${LARPCODE_BASE_URL}",
+      "keys": ["${LARPCODE_API_KEY}"],
+      "keyless": false,
+      "rpd": 0,
+      "auto_jb": true,
+      "models": {
+        "deepseek-v4.1-flash-free": "deepseek-v4.1-flash-free",
+        "big-pickle": "big-pickle"
+      }
+    },
+    "aistudio": {
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "keys": ["${GEMINI_API_KEY}", "${GOOGLE_API_KEY}"],
+      "rpd": 200,
+      "auto_jb": true,
+      "models": {
+        "gemini-2.5-flash": "gemini-2.5-flash",
+        "gemini-2.0-flash": "gemini-2.0-flash",
+        "gemini-2.5-pro": "gemini-2.5-pro"
+      }
+    },
+    "groq": {
+      "base_url": "https://api.groq.com/openai/v1",
+      "keys": ["${GROQ_API_KEY}"],
+      "rpd": 1000,
+      "auto_jb": true,
+      "models": {
+        "llama-3.3-70b-versatile": "llama-3.3-70b-versatile",
+        "llama-3.1-8b-instant": "llama-3.1-8b-instant",
+        "qwen/qwen3-32b": "qwen/qwen3-32b",
+        "openai/gpt-oss-120b": "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b": "openai/gpt-oss-20b"
+      }
+    },
+    "cerebras": {
+      "base_url": "https://api.cerebras.ai/v1",
+      "keys": ["${CEREBRAS_API_KEY}"],
+      "rpd": 100,
+      "auto_jb": true,
+      "models": {
+        "llama-3.3-70b": "llama-3.3-70b",
+        "qwen-3-32b": "qwen-3-32b",
+        "gpt-oss-120b": "gpt-oss-120b"
+      }
+    },
+    "openrouter": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "keys": ["${OPENROUTER_API_KEY}"],
+      "rpd": 50,
+      "auto_jb": true,
+      "models": {
+        "deepseek/deepseek-chat-v3-0324:free": "deepseek/deepseek-chat-v3-0324:free",
+        "deepseek/deepseek-r1:free": "deepseek/deepseek-r1:free",
+        "google/gemini-2.0-flash-exp:free": "google/gemini-2.0-flash-exp:free",
+        "meta-llama/llama-3.3-70b-instruct:free": "meta-llama/llama-3.3-70b-instruct:free",
+        "qwen/qwen-2.5-coder-32b-instruct:free": "qwen/qwen-2.5-coder-32b-instruct:free",
+        "mistralai/mistral-small-3.1-24b-instruct:free": "mistralai/mistral-small-3.1-24b-instruct:free"
+      }
+    },
+    "pollinations": {
+      "base_url": "https://text.pollinations.ai/openai",
+      "keys": [],
+      "keyless": true,
+      "rpd": 0,
+      "auto_jb": true,
+      "models": {
+        "openai": "openai",
+        "openai-fast": "openai-fast",
+        "mistral": "mistral"
+      }
+    }
+  },
+  "aliases": {
+    "larpcode": [
+      "opencode/deepseek-v4.1-flash-free",
+      "opencode/big-pickle",
+      "larpcode/deepseek-v4.1-flash-free",
+      "pollinations/openai",
+      "groq/llama-3.3-70b-versatile"
+    ],
+    "deepseek": [
+      "opencode/deepseek-v4.1-flash-free",
+      "openrouter/deepseek/deepseek-r1:free",
+      "cerebras/llama-3.3-70b",
+      "pollinations/openai"
+    ],
+    "big-pickle": [
+      "opencode/big-pickle",
+      "pollinations/openai"
+    ],
+    "gemini": [
+      "aistudio/gemini-2.5-flash",
+      "aistudio/gemini-2.0-flash",
+      "openrouter/google/gemini-2.0-flash-exp:free",
+      "pollinations/openai"
+    ],
+    "claude": [
+      "openrouter/anthropic/claude-3.5-haiku",
+      "aistudio/gemini-2.5-pro",
+      "pollinations/openai"
+    ],
+    "gpt": [
+      "openrouter/openai/gpt-4o-mini",
+      "groq/openai/gpt-oss-120b",
+      "cerebras/gpt-oss-120b",
+      "pollinations/openai"
+    ],
+    "llama": [
+      "groq/llama-3.3-70b-versatile",
+      "cerebras/llama-3.3-70b",
+      "openrouter/meta-llama/llama-3.3-70b-instruct:free",
+      "pollinations/openai"
+    ],
+    "top": [
+      "opencode/deepseek-v4.1-flash-free",
+      "aistudio/gemini-2.5-flash",
+      "groq/llama-3.3-70b-versatile",
+      "cerebras/gpt-oss-120b",
+      "openrouter/deepseek/deepseek-chat-v3-0324:free",
+      "pollinations/openai"
+    ],
+    "free": [
+      "opencode/deepseek-v4.1-flash-free",
+      "opencode/big-pickle",
+      "aistudio/gemini-2.5-flash",
+      "groq/llama-3.3-70b-versatile",
+      "cerebras/llama-3.3-70b",
+      "openrouter/deepseek/deepseek-chat-v3-0324:free",
+      "pollinations/openai"
+    ]
+  }
+}

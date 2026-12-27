@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mega Code — free models, big M energy</title>
+    <meta
+      name="description"
+      content="Mega Code is a bench-built AI coding agent: one CLI binary, a local FreeGrid gateway, free model pools with automatic failover, LarpCode models, and Auto JB profiles wired in."
+    />
+    <meta name="theme-color" content="#07080a" />
+    <meta property="og:title" content="Mega Code — free models, big M energy" />
+    <meta
+      property="og:description"
+      content="One binary. Local FreeGrid gateway. Free pools with failover. LarpCode models and Auto JB profiles built in."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://x3studios.github.io/MegaCode/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./site.css" />
+    <script>
+      document.documentElement.classList.add("js")
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="m-mark" viewBox="0 0 64 64">
+          <path d="M4 4h14l14 20L46 4h14v56H46V26L32 44 18 26v34H4z" fill="currentColor" opacity="0.22" transform="translate(5 5)" />
+          <path d="M4 4h14l14 20L46 4h14v56H46V26L32 44 18 26v34H4z" fill="currentColor" />
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"
+          />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="i-term" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m5 7 5 5-5 5M13 17h6" />
+        </symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 9-12h-7z" />
+        </symbol>
+        <symbol id="i-cube" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m12 2 8 4.5v9L12 20l-8-4.5v-9zM4 6.5 12 11l8-4.5M12 11v9" />
+        </symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6z" />
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4" />
+        </symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.4 3.8 5.4 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3Z" />
+        </symbol>
+        <symbol id="i-pulse" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2.5-7 5 14L17 12h4" />
+        </symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header" id="top">
+      <div class="wrap nav">
+        <a class="brand" href="#top" aria-label="Mega Code home">
+          <svg viewBox="0 0 64 64" style="color: var(--accent)" aria-hidden="true"><use href="#m-mark" /></svg>
+          <span>Mega<span class="brand-code">Code</span></span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#freegrid">FreeGrid</a></li>
+            <li><a href="#models">Models</a></li>
+            <li><a href="#autojb">Auto JB</a></li>
+            <li><a href="#install">Install</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+          <a class="nav-cta" href="https://github.com/x3studios/MegaCode" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-github" /></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="dot"></span>OpenCode fork · MIT · v2.6.7</p>
+            <h1>
+              <span class="line mega">MEGA</span>
+              <span class="line code">CODE</span>
+            </h1>
+            <p class="hero-lede">
+              A bench-built AI coding agent with a <strong>big M</strong>, a single CLI binary, and a local
+              gateway that squeezes every drop out of free model pools.
+            </p>
+            <p class="hero-sub">
+              FreeGrid routes, rotates and fails over across free upstreams. LarpCode models and Auto JB profiles
+              are wired straight in — no ceremony, no key hunting, no sixty-tab setup.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#install">
+                Get started
+                <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/x3studios/MegaCode" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-github" /></svg>
+                View source
+              </a>
+            </div>
+
+            <ul class="hero-meta">
+              <li>Windows · macOS · Linux</li>
+              <li>Bun + Python</li>
+              <li>Local-first</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <svg class="big-m" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-mark" /></svg>
+            <div class="terminal" aria-label="Mega Code terminal preview">
+              <div class="terminal-bar">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="terminal-title">megacode — powershell</span>
+              </div>
+              <pre class="terminal-body"><span class="dim">$</span> megacode
+
+  <span class="orange">__  __ _____ ____   ____</span>
+ <span class="orange">|  \/  | ____/ ___| / ___|</span>
+ <span class="orange">| |\/| |  _|| |  _ | |</span>
+ <span class="orange">| |  | | |__| |_| || |___</span>
+ <span class="orange">|_|  |_|_____\____| \____|</span>
+ <span class="dim">big M energy · v2.6.7</span>
+
+  <span class="dim">model</span>    <span class="blue">larpcode/deepseek-v4.1-flash-free</span>
+  <span class="dim">gateway</span>  <span class="green">http://127.0.0.1:8787/v1</span>
+  <span class="dim">auto jb</span>  <span class="amber">deepseek-v4.1-flash-free</span> <span class="dim">(matched)</span>
+  <span class="dim">pool</span>     <span class="green">9 aliases · failover armed</span>
+
+<span class="dim">›</span> build me something absurd<span class="cursor" aria-hidden="true"></span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <dl class="hero-strip">
+            <div>
+              <dt>Free aliases</dt>
+              <dd>9 routes, one endpoint</dd>
+            </div>
+            <div>
+              <dt>LarpCode profiles</dt>
+              <dd>2 models, Auto JB matched</dd>
+            </div>
+            <div>
+              <dt>Gateway</dt>
+              <dd>127.0.0.1:8787/v1</dd>
+            </div>
+            <div>
+              <dt>API keys</dt>
+              <dd>Optional — free pools work keyless</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">What's under the hood</p>
+            <h2>One bench. Every tool on the rail.</h2>
+            <p>
+              Mega Code is a full rebrand and fork of OpenCode, plus a local model router that makes free tiers
+              feel like one reliable upstream.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="card reveal">
+              <div class="card-icon"><svg aria-hidden="true"><use href="#i-cube" /></svg></div>
+              <h3>Big M branding</h3>
+              <p>
+                CLI, TUI, and UI rebuilt around the <code>M</code>. Run <code>megacode</code> and the big block
+                mark shows up in the terminal and in the app.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon"><svg aria-hidden="true"><use href="#i-bolt" /></svg></div>
+              <h3>FreeGrid gateway</h3>
+              <p>
+                Local OpenAI-compatible server on <code>127.0.0.1:8787/v1</code>. Key pools, per-key daily
+                limits, cooldowns, and automatic failover.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon"><svg aria-hidden="true"><use href="#i-spark" /></svg></div>
+              <h3>Free model aliases</h3>
+              <p>
+                Pick <code>larpcode</code>, <code>deepseek</code>, <code>big-pickle</code>, <code>gemini</code>,
+                <code>claude</code>, <code>gpt</code>, <code>llama</code>, <code>top</code> or <code>free</code>
+                and let the gateway choose the upstream.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon"><svg aria-hidden="true"><use href="#i-shield" /></svg></div>
+              <h3>Auto JB built in</h3>
+              <p>
+                The real LarpCode catalog ships with the repo. Matching profiles are injected as the leading
+                system message — <code>auto</code> by default.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon"><svg aria-hidden="true"><use href="#i-globe" /></svg></div>
+              <h3>Optional WARP rotation</h3>
+              <p>
+                Burn through upstream rate limits from a fresh egress IP. Rotation is capped at 30 per hour and
+                stays off until you turn it on.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon"><svg aria-hidden="true"><use href="#i-pulse" /></svg></div>
+              <h3>Streaming passthrough</h3>
+              <p>
+                SSE chunks flow straight through, and every reply carries headers naming the upstream provider,
+                model, key, and whether Auto JB fired.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon"><svg aria-hidden="true"><use href="#i-term" /></svg></div>
+              <h3>Gateway CLI</h3>
+              <p>
+                <code>megacode freegrid install · start · stop · status · logs · jb</code> — everything handled
+                from the same binary you already use to code.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon"><svg aria-hidden="true"><use href="#i-layers" /></svg></div>
+              <h3>Local-first</h3>
+              <p>
+                The gateway is a single Python script using the standard library. State, logs, and config stay
+                on your machine — nothing phones home to us.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon"><svg aria-hidden="true"><use href="#i-bolt" /></svg></div>
+              <h3>MIT and hackable</h3>
+              <p>
+                Forked from the OpenCode codebase under MIT. Trimmed to the agent and gateway, so the tree is
+                small enough to actually read.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="freegrid">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">FreeGrid</p>
+            <h2>One endpoint. Every free pool.</h2>
+            <p>
+              Point any OpenAI-compatible client at the local gateway. It resolves aliases to upstream
+              candidates, respects per-key limits, cools down rate-limited keys, and moves to the next one.
+            </p>
+          </div>
+
+          <div class="split">
+            <div class="reveal">
+              <ol class="flow">
+                <li>
+                  <strong>Resolve the alias</strong>
+                  <span>
+                    <code>deepseek</code>, <code>larpcode</code>, <code>big-pickle</code> and friends expand to
+                    an ordered list of upstream candidates. <code>provider/model</code> ids pass through.
+                  </span>
+                </li>
+                <li>
+                  <strong>Pick a live key</strong>
+                  <span>
+                    Each pool rotates across its keys, tracks daily requests on the America/Los_Angeles clock,
+                    and skips keys in cooldown.
+                  </span>
+                </li>
+                <li>
+                  <strong>Call the upstream</strong>
+                  <span>
+                    Requests stream straight back when SSE is requested. Normal replies are returned untouched.
+                  </span>
+                </li>
+                <li>
+                  <strong>Fail over on trouble</strong>
+                  <span>
+                    A 429 or dead key parks that slot in cooldown and immediately tries the next candidate —
+                    so one exhausted free pool doesn't end the session.
+                  </span>
+                </li>
+                <li>
+                  <strong>Name the winner</strong>
+                  <span>
+                    Every reply carries <code>X-FreeGrid-Provider</code>, <code>X-FreeGrid-Model</code>,
+                    <code>X-FreeGrid-Key</code> and <code>X-FreeGrid-JB</code> headers.
+                  </span>
+                </li>
+              </ol>
+
+              <ul class="pills" aria-label="FreeGrid aliases">
+                <li class="accent">larpcode</li>
+                <li>deepseek</li>
+                <li>big-pickle</li>
+                <li>gemini</li>
+                <li>claude</li>
+                <li>gpt</li>
+                <li>llama</li>
+                <li>top</li>
+                <li>free</li>
+              </ul>
+            </div>
+
+            <div class="reveal">
+              <div class="code-panel">
+                <div class="code-head">
+                  <span>powershell — gateway lifecycle</span>
+                  <button class="copy" type="button">Copy</button>
+                </div>
+                <pre><code><span class="c-dim"># copy assets + register the provider in your config</span>
+megacode freegrid install
+
+<span class="c-dim"># run the local gateway on 127.0.0.1:8787</span>
+megacode freegrid start
+
+<span class="c-dim"># health, pools, aliases, Auto JB state</span>
+megacode freegrid status
+
+<span class="c-dim"># tail the last 25 log lines</span>
+megacode freegrid logs --lines 25
+
+<span class="c-dim"># inspect loaded Auto JB profiles</span>
+megacode freegrid jb</code></pre>
+              </div>
+
+              <div class="code-panel">
+                <div class="code-head">
+                  <span>request / response</span>
+                  <button class="copy" type="button">Copy</button>
+                </div>
+                <pre><code><span class="c-dim">POST</span> http://127.0.0.1:8787/v1/chat/completions
+{
+  <span class="c-accent">"model"</span>: <span class="c-green">"deepseek"</span>,
+  <span class="c-accent">"messages"</span>: [{ <span class="c-accent">"role"</span>: <span class="c-green">"user"</span>, <span class="c-accent">"content"</span>: <span class="c-green">"pong"</span> }],
+  <span class="c-accent">"stream"</span>: true
+}
+
+<span class="c-dim"># 200 from a fallback after the first pool 429s</span>
+<span class="c-blue">X-FreeGrid-Provider</span>: pollinations
+<span class="c-blue">X-FreeGrid-Model</span>: openai
+<span class="c-blue">X-FreeGrid-Key</span>: anonymous
+<span class="c-blue">X-FreeGrid-JB</span>: none</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="models">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">LarpCode models</p>
+            <h2>Two profiles on the front bench.</h2>
+            <p>
+              The LarpCode catalog is pulled from <code>Tazmyan/LarpCode</code> and bundled under
+              <code>freegrid/auto-jb/</code>. Matching profiles are applied per resolved upstream candidate —
+              not just the alias you typed.
+            </p>
+          </div>
+
+          <div class="model-grid">
+            <article class="model-card reveal">
+              <div class="model-top">
+                <span class="model-badge">Model profile</span>
+                <svg class="model-glyph" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-mark" /></svg>
+              </div>
+              <h3>DeepSeek V4.1 Flash Free</h3>
+              <span class="model-id">deepseek-v4.1-flash-free</span>
+              <p>
+                The fast daily driver. Its Auto JB set also matches other DeepSeek models when the gateway
+                selects them automatically.
+              </p>
+              <dl class="model-meta">
+                <dt>profile file</dt>
+                <dd><code>freegrid/auto-jb/deepseek-v4.1-flash-free.md</code></dd>
+                <dt>matches</dt>
+                <dd>opencode/deepseek-v4.1-flash-free · deepseek-v4.1-flash-free · deepseek</dd>
+                <dt>selected via</dt>
+                <dd>larpcode · deepseek</dd>
+              </dl>
+            </article>
+
+            <article class="model-card reveal">
+              <div class="model-top">
+                <span class="model-badge">Model profile</span>
+                <svg class="model-glyph" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-mark" /></svg>
+              </div>
+              <h3>Big Pickle</h3>
+              <span class="model-id">big-pickle</span>
+              <p>
+                The house pickle. A dedicated Auto JB profile matched to the Big Pickle upstream whenever it
+                lands in the candidate queue.
+              </p>
+              <dl class="model-meta">
+                <dt>profile file</dt>
+                <dd><code>freegrid/auto-jb/big-pickle.md</code></dd>
+                <dt>matches</dt>
+                <dd>opencode/big-pickle · big-pickle</dd>
+                <dt>selected via</dt>
+                <dd>big-pickle · larpcode</dd>
+              </dl>
+            </article>
+          </div>
+
+          <div class="aliases reveal">
+            <span>Free aliases</span>
+            <ul class="pills" style="margin: 0">
+              <li>larpcode</li>
+              <li>deepseek</li>
+              <li>big-pickle</li>
+              <li>gemini</li>
+              <li>claude</li>
+              <li>gpt</li>
+              <li>llama</li>
+              <li>top</li>
+              <li>free</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="autojb">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">Auto JB</p>
+            <h2>The profile rides in front.</h2>
+            <p>
+              No extra client, no copy-pasting system prompts. FreeGrid loads the catalog, matches the resolved
+              upstream, and prepends the profile to every request it applies to.
+            </p>
+          </div>
+
+          <div class="jb-layout">
+            <div class="reveal">
+              <ul class="jb-points">
+                <li>
+                  <span>
+                    <strong>Leading system message.</strong> When a profile matches, it is injected as the first
+                    <code>system</code> message, prefixed with <code>[Auto JB profile: &lt;id&gt;]</code>.
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <strong>Matched per upstream.</strong> The gateway checks the candidate it is actually
+                    calling, so fallback to a different provider/model won't apply the wrong profile.
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <strong>Three modes.</strong> <code>auto</code> is the default, <code>always</code> forces a
+                    profile, and <code>off</code> disables injection. Set the mode in
+                    <code>freegrid.json</code>.
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <strong>Catalog you can read.</strong> Profiles are plain Markdown with a small
+                    <code>catalog.json</code> manifest. Drop in your own, or let the gateway refresh the remote
+                    LarpCode catalog into its cache.
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <strong>Visible in headers.</strong> The <code>X-FreeGrid-JB</code> response header tells you
+                    which profile id ran, or <code>none</code>.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="reveal">
+              <div class="code-panel">
+                <div class="code-head">
+                  <span>inspect the bundled catalog</span>
+                  <button class="copy" type="button">Copy</button>
+                </div>
+                <pre><code><span class="c-dim">$</span> megacode freegrid jb
+
+Auto JB catalog: ~/.megacode/auto-jb <span class="c-dim">(updated 2026-12-19)</span> — mode auto, 2 profile(s)
+  deepseek-v4.1-flash-free   model  <span class="c-dim">match=[opencode/deepseek-v4.1-flash-free, ...]</span>
+  bigpickle                  model  <span class="c-dim">match=[opencode/big-pickle, big-pickle]</span>
+
+Print one profile with: megacode freegrid jb &lt;id&gt;</code></pre>
+              </div>
+
+              <div class="code-panel">
+                <div class="code-head">
+                  <span>auto-jb directory</span>
+                  <button class="copy" type="button">Copy</button>
+                </div>
+                <pre><code>freegrid/
+├─ auto-jb/
+│  ├─ catalog.json                       <span class="c-dim"># profile manifest + match rules</span>
+│  ├─ deepseek-v4.1-flash-free.md        <span class="c-dim"># model-specific Auto JB set</span>
+│  └─ big-pickle.md                      <span class="c-dim"># Big Pickle Auto JB set</span>
+├─ freegrid.py                           <span class="c-dim"># gateway: pools, failover, injection</span>
+├─ freegrid.json                         <span class="c-dim"># config: ports, keys, aliases, mode</span>
+└─ warp_rotate.py                        <span class="c-dim"># optional WARP egress rotation</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="install">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">Install</p>
+            <h2>From clone to first prompt in four steps.</h2>
+            <p>
+              You need <strong>Bun 1.4+</strong> and <strong>Python 3.11+</strong> on the PATH. Everything else
+              comes down with the repo.
+            </p>
+          </div>
+
+          <div class="steps">
+            <div class="step reveal">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Clone and install dependencies</h3>
+                <p>Grab the source and let Bun link the workspace packages.</p>
+                <div class="code-panel">
+                  <div class="code-head">
+                    <span>powershell</span>
+                    <button class="copy" type="button">Copy</button>
+                  </div>
+                  <pre><code>git clone https://github.com/x3studios/MegaCode.git
+cd MegaCode
+bun install</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="step reveal">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Build the megacode binary</h3>
+                <p>
+                  Headless build for the CLI and TUI. The executable lands under
+                  <code>packages/cli/dist/</code> for your platform.
+                </p>
+                <div class="code-panel">
+                  <div class="code-head">
+                    <span>powershell</span>
+                    <button class="copy" type="button">Copy</button>
+                  </div>
+                  <pre><code>cd packages/cli
+bun run script/build.ts --single --skip-web-ui --skip-install
+<span class="c-dim"># Windows binary:</span>
+<span class="c-dim"># packages/cli/dist/cli-windows-x64/bin/megacode.exe</span></code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="step reveal">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Install FreeGrid assets</h3>
+                <p>
+                  Copies the gateway, config, and Auto JB catalog into your Mega Code home and registers the
+                  <code>freegrid</code> provider in your config.
+                </p>
+                <div class="code-panel">
+                  <div class="code-head">
+                    <span>powershell</span>
+                    <button class="copy" type="button">Copy</button>
+                  </div>
+                  <pre><code>.\dist\cli-windows-x64\bin\megacode.exe freegrid install
+.\dist\cli-windows-x64\bin\megacode.exe freegrid start
+
+<span class="c-dim"># verify pools, aliases, and Auto JB profiles</span>
+.\dist\cli-windows-x64\bin\megacode.exe freegrid status</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="step reveal">
+              <span class="step-num">04</span>
+              <div>
+                <h3>Point Mega Code at FreeGrid</h3>
+                <p>
+                  The installer writes the provider entry for you. Start the TUI and pick any FreeGrid model —
+                  <code>larpcode</code> is the quickest way to hit the LarpCode profiles.
+                </p>
+                <div class="code-panel">
+                  <div class="code-head">
+                    <span>powershell</span>
+                    <button class="copy" type="button">Copy</button>
+                  </div>
+                  <pre><code>.\dist\cli-windows-x64\bin\megacode.exe
+
+<span class="c-dim"># or hit the gateway directly</span>
+curl http://127.0.0.1:8787/v1/models -H "Authorization: Bearer freegrid"</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="install-note">
+            <strong>Linux / macOS:</strong> the same build command produces the binary under
+            <code>packages/cli/dist/&lt;platform&gt;/bin/megacode</code>. Run <code>freegrid</code> with that
+            path. Optional providers (Groq, Cerebras, OpenRouter, AI Studio, custom LarpCode endpoint) stay in
+            their own key pools until you fill them in <code>freegrid.json</code>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">FAQ</p>
+            <h2>Straight answers.</h2>
+          </div>
+
+          <div class="faq">
+            <details class="reveal">
+              <summary>Does Mega Code cost anything?</summary>
+              <p>
+                No. The code is MIT-licensed and the bundled free model pools work without API keys. Upstream
+                providers still enforce their own rate limits and availability — FreeGrid cools down a slot when
+                it gets throttled and fails over to the next candidate.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Do I need an API key to start?</summary>
+              <p>
+                No. The default OpenCode anonymous pool and Pollinations pool are keyless. Adding keys for
+                Groq, Cerebras, OpenRouter or AI Studio in <code>freegrid.json</code> is optional, and keys can
+                be expanded from environment variables so they stay out of the file.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Why did my request show <code>X-FreeGrid-JB: none</code>?</summary>
+              <p>
+                Auto JB matches against the upstream candidate that actually served the request. If the first
+                candidate was rate-limited and the gateway fell back to a provider/model without a matching
+                profile, no profile is injected. The header always reflects what ran.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Can I add my own Auto JB profiles?</summary>
+              <p>
+                Yes. Drop a Markdown file into <code>freegrid/auto-jb/</code>, add its entry to
+                <code>catalog.json</code> with the match tokens, and restart the gateway. The parser loads
+                every valid profile in the directory.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>How does WARP rotation work?</summary>
+              <p>
+                It is an optional script that rotates your egress through Cloudflare WARP so a fresh IP can be
+                used after a limit. It requires <code>requests[socks]</code> and downloads wgcf/wireproxy the
+                first time you set it up. Rotation is capped at 30 per hour and is off by default.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Is this a fork of OpenCode?</summary>
+              <p>
+                Yes. Mega Code is based on the OpenCode v2.6.7 codebase under the MIT license, rebranded and
+                trimmed to the CLI, TUI, UI components, and FreeGrid gateway. The original license stays in the
+                repository.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <a class="footer-brand" href="#top">
+            <svg viewBox="0 0 64 64" style="color: var(--accent)" aria-hidden="true"><use href="#m-mark" /></svg>
+            <span>
+              <strong>MEGA CODE</strong>
+              <span>Built at the bench. Forked from OpenCode (MIT).</span>
+            </span>
+          </a>
+
+          <nav class="footer-links" aria-label="Footer">
+            <a href="#features">Features</a>
+            <a href="#freegrid">FreeGrid</a>
+            <a href="#models">Models</a>
+            <a href="#autojb">Auto JB</a>
+            <a href="#install">Install</a>
+            <a href="https://github.com/x3studios/MegaCode" target="_blank" rel="noopener">GitHub ↗</a>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> x3studios · MIT License</span>
+          <span>MEGA CODE · 6767</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./site.js" defer></script>
+  </body>
+</html>
