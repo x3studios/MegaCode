@@ -107,8 +107,8 @@
               <span class="line code">CODE</span>
             </h1>
             <p class="hero-lede">
-              A bench-built AI coding agent with a <strong>big M</strong>, a single CLI binary, and a local
-              gateway that squeezes every drop out of free model pools.
+              A bench-built AI coding agent with a <strong>big M</strong> — a full-screen terminal TUI, a native
+              desktop app, and a local gateway that squeezes every drop out of free model pools.
             </p>
             <p class="hero-sub">
               FreeGrid routes, rotates and fails over across free upstreams. LarpCode models and Auto JB profiles
@@ -128,7 +128,7 @@
 
             <ul class="hero-meta">
               <li>Windows · macOS · Linux</li>
-              <li>Bun + Python</li>
+              <li>Terminal + desktop app</li>
               <li>Local-first</li>
             </ul>
           </div>
@@ -546,15 +546,25 @@ Print one profile with: megacode freegrid jb &lt;id&gt;</code></pre>
         <div class="wrap">
           <div class="section-head reveal">
             <p class="kicker">Download</p>
-            <h2>Grab the binary. Unpack it. Run it.</h2>
+            <h2>Terminal or app. Same engine, same big M.</h2>
             <p>
-              Every release ships standalone builds from GitHub Releases. No installer, no runtime — unpack and
-              launch <code>megacode</code>. The latest tag is always
+              Every release ships two ways to run Mega Code: the standalone <strong>terminal</strong> build
+              (CLI + full-screen TUI in one binary) and the <strong>desktop app</strong> — a native window with
+              the same agent, sessions, projects and model picker inside. The latest tag is always
               <a class="inline-link" href="https://github.com/x3studios/MegaCode/releases/latest" target="_blank" rel="noopener">the newest release</a>.
             </p>
           </div>
 
-          <div class="download-grid">
+          <div class="download-group reveal">
+            <div class="download-group-head">
+              <span class="download-group-badge">Terminal</span>
+              <div>
+                <h3>CLI + TUI</h3>
+                <p>One standalone binary per platform. No runtime, no installer — unpack and run <code>megacode</code>.</p>
+              </div>
+            </div>
+
+            <div class="download-grid">
             <a class="download-card reveal" href="https://github.com/x3studios/MegaCode/releases/latest/download/megacode-windows-x64.zip">
               <span class="download-os">Windows · x64</span>
               <strong class="download-file">megacode-windows-x64.zip</strong>
@@ -589,6 +599,43 @@ Print one profile with: megacode freegrid jb &lt;id&gt;</code></pre>
               <span class="download-meta">Unzip, then <code>./megacode</code>.</span>
               <span class="download-go">Download <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
             </a>
+            </div>
+          </div>
+
+          <div class="download-group reveal">
+            <div class="download-group-head">
+              <span class="download-group-badge">Desktop app</span>
+              <div>
+                <h3>Mega Code for Windows</h3>
+                <p>
+                  The native Mega Code window — projects, sessions, tabs, built-in terminal and the bundled
+                  <code>megacode</code> engine. Unzip anywhere and launch <code>opencode-desktop.exe</code>.
+                  Closing the window stops its bundled engine; nothing is left running in the background.
+                </p>
+              </div>
+            </div>
+
+            <div class="download-grid">
+              <a class="download-card download-card-app reveal" href="https://github.com/x3studios/MegaCode/releases/latest/download/megacode-desktop-windows-x64.zip">
+                <span class="download-os">Windows · x64 · Desktop app</span>
+                <strong class="download-file">megacode-desktop-windows-x64.zip</strong>
+                <span class="download-meta">
+                  Unzip, launch <code>opencode-desktop.exe</code>. Ships with <code>opencode-cli.exe</code>
+                  (Mega Code 2.6.7) beside it, plus all locales and the big-M icon.
+                </span>
+                <span class="download-go">Download <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+              </a>
+
+              <div class="download-card download-card-note reveal">
+                <span class="download-os">What is inside</span>
+                <strong class="download-file">Terminal + app, same brain</strong>
+                <span class="download-meta">
+                  The app and the terminal binary share one engine: FreeGrid, LarpCode model profiles, Auto JB,
+                  and the same auth and config. Run <code>megacode</code> in a terminal, or open the app and get
+                  the same sessions in a native window. Quitting the app always shuts its engine down.
+                </span>
+              </div>
+            </div>
           </div>
 
           <p class="install-note">
