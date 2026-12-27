@@ -85,7 +85,8 @@
             <li><a href="#freegrid">FreeGrid</a></li>
             <li><a href="#models">Models</a></li>
             <li><a href="#autojb">Auto JB</a></li>
-            <li><a href="#install">Install</a></li>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#install">Build</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
           <a class="nav-cta" href="https://github.com/x3studios/MegaCode" target="_blank" rel="noopener">
@@ -115,8 +116,8 @@
             </p>
 
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#install">
-                Get started
+              <a class="btn btn-primary" href="#download">
+                Download free
                 <svg aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
               <a class="btn btn-ghost" href="https://github.com/x3studios/MegaCode" target="_blank" rel="noopener">
@@ -541,11 +542,63 @@ Print one profile with: megacode freegrid jb &lt;id&gt;</code></pre>
         </div>
       </section>
 
+      <section class="section" id="download">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">Download</p>
+            <h2>Grab the binary. Unpack it. Run it.</h2>
+            <p>
+              Every release ships standalone builds from GitHub Releases. No installer, no runtime — unpack and
+              launch <code>megacode</code>. The latest tag is always
+              <a class="inline-link" href="https://github.com/x3studios/MegaCode/releases/latest" target="_blank" rel="noopener">the newest release</a>.
+            </p>
+          </div>
+
+          <div class="download-grid">
+            <a class="download-card reveal" href="https://github.com/x3studios/MegaCode/releases/latest/download/megacode-windows-x64.zip">
+              <span class="download-os">Windows · x64</span>
+              <strong class="download-file">megacode-windows-x64.zip</strong>
+              <span class="download-meta">Unzip, then run <code>megacode.exe</code> from PowerShell or Terminal.</span>
+              <span class="download-go">Download <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+            </a>
+
+            <a class="download-card reveal" href="https://github.com/x3studios/MegaCode/releases/latest/download/megacode-linux-x64.tar.gz">
+              <span class="download-os">Linux · x64</span>
+              <strong class="download-file">megacode-linux-x64.tar.gz</strong>
+              <span class="download-meta">Extract, then <code>./megacode</code>.</span>
+              <span class="download-go">Download <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+            </a>
+
+            <a class="download-card reveal" href="https://github.com/x3studios/MegaCode/releases/latest/download/megacode-linux-arm64.tar.gz">
+              <span class="download-os">Linux · arm64</span>
+              <strong class="download-file">megacode-linux-arm64.tar.gz</strong>
+              <span class="download-meta">Extract, then <code>./megacode</code>.</span>
+              <span class="download-go">Download <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+            </a>
+
+            <a class="download-card reveal" href="https://github.com/x3studios/MegaCode/releases/latest/download/megacode-darwin-arm64.zip">
+              <span class="download-os">macOS · Apple silicon</span>
+              <strong class="download-file">megacode-darwin-arm64.zip</strong>
+              <span class="download-meta">Unzip, then <code>./megacode</code>.</span>
+              <span class="download-go">Download <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+            </a>
+          </div>
+
+          <p class="install-note">
+            <strong>Checksums:</strong> every release includes a
+            <a class="inline-link" href="https://github.com/x3studios/MegaCode/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>.
+            On Windows use <code>Get-FileHash &lt;file&gt; -Algorithm SHA256</code>; on Linux and macOS use
+            <code>sha256sum &lt;file&gt;</code> or <code>shasum -a 256 &lt;file&gt;</code>. Windows SmartScreen may
+            warn about unsigned downloads — choose "More info" → "Run anyway".
+          </p>
+        </div>
+      </section>
+
       <section class="section" id="install">
         <div class="wrap">
           <div class="section-head reveal">
-            <p class="kicker">Install</p>
-            <h2>From clone to first prompt in four steps.</h2>
+            <p class="kicker">Build from source</p>
+            <h2>Or clone it and build it yourself.</h2>
             <p>
               You need <strong>Bun 1.4+</strong> and <strong>Python 3.11+</strong> on the PATH. Everything else
               comes down with the repo.
@@ -721,7 +774,8 @@ curl http://127.0.0.1:8787/v1/models -H "Authorization: Bearer freegrid"</code><
             <a href="#freegrid">FreeGrid</a>
             <a href="#models">Models</a>
             <a href="#autojb">Auto JB</a>
-            <a href="#install">Install</a>
+            <a href="#download">Download</a>
+            <a href="#install">Build</a>
             <a href="https://github.com/x3studios/MegaCode" target="_blank" rel="noopener">GitHub ↗</a>
           </nav>
         </div>
