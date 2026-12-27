@@ -92,6 +92,7 @@ jobs:
         shell: pwsh
         run: |
           $target = "${{ matrix.target }}"
+          New-Item -ItemType Directory -Force -Path out | Out-Null
           Compress-Archive -Path "packages/cli/dist/cli-$target/bin/megacode.exe" -DestinationPath "out/megacode-$target.zip"
           Get-ChildItem out
 
